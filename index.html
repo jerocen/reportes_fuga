@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reporte de Fugas</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h2>Reporte de Fugas</h2>
+
+    <form action="enviar_reporte.php" method="POST">
+        <label for="nombre">Nombre:</label>
+        <input type="text" name="nombre" id="nombre" required>
+
+        <label for="correo">Correo electrónico:</label>
+        <input type="email" name="correo" id="correo" required>
+
+        <label for="edificio">Edificio:</label>
+        <select name="edificio" id="edificio" required></select>
+
+        <label for="tipo_fuga">Tipo de fuga:</label>
+        <select name="tipo_fuga" id="tipo_fuga" required></select>
+
+        <label>Descripción:</label>
+        <textarea name="descripcion" rows="4" title="descripcion"></textarea>
+
+        <button type="submit">Enviar reporte</button>
+    </form>
+
+    <script>
+    async function cargarSelect(idSelect, tipo) {
+        const response = await fetch(`obtener_datos.php?tipo=${tipo}`);
+        const datos = await response.json();
+        const select = document.getElementById(idSelect);
+        datos.forEach(d => {
+            const option = document.createElement("option");
+            option.value = d.id;
+            option.textContent = tipo === "edificios" ? `Edificio ${d.numero}` : d.tipo;
+            select.appendChild(option);
+        });
+    }
+
+    // Cargar ambos selects al iniciar
+    cargarSelect("edificio", "edificios");
+    cargarSelect("tipo_fuga", "tipos_fugas");
+    </script>
+</body>
+</html>
